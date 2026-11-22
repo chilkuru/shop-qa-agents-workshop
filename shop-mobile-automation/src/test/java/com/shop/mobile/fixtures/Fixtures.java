@@ -65,6 +65,25 @@ public final class Fixtures {
         throw new IllegalArgumentException("No fixture product '" + productName + "'");
     }
 
+    public static Card card(String name) {
+        JsonNode node = load("cards").path("cards").path(name);
+        if (node.isMissingNode()) {
+            throw new IllegalArgumentException("No fixture card '" + name + "'");
+        }
+        return new Card(node.path("number").asText(), node.path("expiry").asText(), node.path("cvc").asText());
+    }
+
+    public static Shipping shipping() {
+        JsonNode node = load("cards").path("shipping");
+        return new Shipping(node.path("name").asText(), node.path("address").asText());
+    }
+
     public record User(String email, String password, String fullName, String role) {
+    }
+
+    public record Card(String number, String expiry, String cvc) {
+    }
+
+    public record Shipping(String name, String address) {
     }
 }

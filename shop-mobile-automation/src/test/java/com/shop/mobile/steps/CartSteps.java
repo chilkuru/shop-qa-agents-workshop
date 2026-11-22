@@ -1,6 +1,7 @@
 package com.shop.mobile.steps;
 
 import com.shop.mobile.context.ScenarioContext;
+import com.shop.mobile.fixtures.Fixtures;
 import com.shop.mobile.screens.CartScreen;
 import com.shop.mobile.screens.CatalogScreen;
 import com.shop.mobile.screens.ProductDetailScreen;
@@ -39,6 +40,29 @@ public class CartSteps {
         catalog.openProduct(product);
         detail.awaitScreen();
         detail.addToCart();
+    }
+
+    @When("I change the quantity of {string} to {int}")
+    public void iChangeTheQuantityOfTo(String product, int quantity) {
+        cart.open();
+        cart.changeQuantity(product, quantity);
+    }
+
+    @When("I remove {string} from my cart")
+    public void iRemoveFromMyCart(String product) {
+        cart.open();
+        cart.remove(product);
+    }
+
+    @Then("my cart total is the price of {int} {string}")
+    public void myCartTotalIsThePriceOf(int quantity, String product) {
+        assertThat(cart.totalPaise()).isEqualTo(Fixtures.pricePaise(product) * quantity);
+    }
+
+    @Then("my cart is now empty")
+    public void myCartIsNowEmpty() {
+        cart.open();
+        assertThat(cart.isEmpty()).isTrue();
     }
 
     @Then("my cart contains {int} line")

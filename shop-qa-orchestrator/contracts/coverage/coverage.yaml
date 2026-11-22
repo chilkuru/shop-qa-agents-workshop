@@ -1,5 +1,5 @@
 version: 1
-generated: 2026-10-24T20:14:50.978Z
+generated: 2026-10-31T07:13:26.790Z
 implementations:
   - contract: AUTH-02
     scenario: Sign in with valid credentials
@@ -715,3 +715,39 @@ implementations:
     repo: shop-mobile-automation
     path: src/test/java/com/shop/mobile/steps/CartSteps.java
     linked: 2026-10-24T19:11:19.440Z
+  - contract: CART-01
+    scenario: Increase the quantity of a cart line
+    surface: mobile
+    repo: shop-mobile-automation
+    path: src/test/java/com/shop/mobile/steps/CartSteps.java
+    linked: 2026-10-31T06:38:08.531Z
+  - contract: CART-01
+    scenario: Remove a product from the cart
+    surface: mobile
+    repo: shop-mobile-automation
+    path: src/test/java/com/shop/mobile/steps/CartSteps.java
+    linked: 2026-10-31T06:38:08.596Z
+  - contract: CHECKOUT-01
+    scenario: Pay with an approved card
+    surface: web
+    repo: shop-web-automation
+    path: src/steps/checkout.steps.ts
+    linked: 2026-10-31T07:07:26.601Z
+  - contract: CHECKOUT-01
+    scenario: A declined card does not place an order
+    surface: web
+    repo: shop-web-automation
+    path: src/steps/checkout.steps.ts
+    linked: 2026-10-31T07:07:26.628Z
+  - contract: CHECKOUT-01
+    scenario: Pay with an approved card
+    surface: mobile
+    repo: shop-mobile-automation
+    path: src/test/java/com/shop/mobile/steps/CheckoutSteps.java
+    linked: 2026-10-31T07:13:26.732Z
+  - contract: CHECKOUT-01
+    scenario: A declined card does not place an order
+    surface: mobile
+    repo: shop-mobile-automation
+    path: src/test/java/com/shop/mobile/steps/CheckoutSteps.java
+    linked: 2026-10-31T07:13:26.790Z

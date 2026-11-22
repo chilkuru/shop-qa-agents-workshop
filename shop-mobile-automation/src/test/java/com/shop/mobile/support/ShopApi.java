@@ -81,6 +81,15 @@ public class ShopApi {
                 .extract().jsonPath().getString("orderNumber");
     }
 
+    @Step("Count the orders of {email}")
+    public int orderCount(String email) {
+        return given().baseUri(Config.get().apiBaseUrl())
+                .header("Authorization", "Bearer " + tokenFor(Fixtures.userByEmail(email)))
+                .get("/api/orders")
+                .then().statusCode(200)
+                .extract().jsonPath().getList("$").size();
+    }
+
     @Step("Reset carts and orders for {email}")
     public void resetOrders(String email) {
         given().baseUri(Config.get().apiBaseUrl())

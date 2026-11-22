@@ -24,9 +24,9 @@
         <aspectj.version>1.9.22.1</aspectj.version>
 
         <contracts.dir>${project.basedir}/../shop-qa-orchestrator/contracts</contracts.dir>
-        <!-- CHECKOUT-01 and two CART-01 scenarios (increase quantity, remove a product) are reserved coverage gaps on mobile. -->
-        <cucumber.filter.tags>@mobile and not @CHECKOUT-01</cucumber.filter.tags>
-        <cucumber.filter.name>^(?!(Increase the quantity of a cart line|Remove a product from the cart)$).*$</cucumber.filter.name>
+        <!-- CHECKOUT-01 is now covered on mobile, so it no longer needs excluding. -->
+        <cucumber.filter.tags>@mobile</cucumber.filter.tags>
+        <cucumber.filter.name>.*</cucumber.filter.name>
     </properties>
 
     <dependencyManagement>

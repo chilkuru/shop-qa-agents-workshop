@@ -24,6 +24,11 @@ public class CartScreen extends BaseScreen {
         awaitScreen();
     }
 
+    @Step("Proceed to checkout")
+    public void proceedToCheckout() {
+        tap("checkout-link");
+    }
+
     @Step("Apply coupon {code}")
     public void applyCoupon(String code) {
         WebElement input = visible("coupon-input");
@@ -60,6 +65,27 @@ public class CartScreen extends BaseScreen {
 
     public long totalPaise() {
         return paise("cart-total");
+    }
+
+    @Step("Set the quantity of {productName} to {target}")
+    public void changeQuantity(String productName, int target) {
+        String id = lineIdFor(productName);
+        int current = quantityOf(productName);
+        while (current != target) {
+            int next = current < target ? current + 1 : current - 1;
+            tap((current < target ? "cart-increment-" : "cart-decrement-") + id);
+            awaitQuantity(productName, next);
+            current = quantityOf(productName);
+        }
+    }
+
+    @Step("Remove {productName} from the cart")
+    public void remove(String productName) {
+        tap("cart-remove-" + lineIdFor(productName));
+    }
+
+    public boolean isEmpty() {
+        return appears("cart-empty");
     }
 
     public int lineCount() {

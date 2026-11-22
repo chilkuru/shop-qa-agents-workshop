@@ -6,6 +6,7 @@ public class ScenarioContext {
     private String currentUserEmail;
     private String registeredEmail;
     private String lastOrderNumber;
+    private int baselineOrderCount;
 
     public String currentUserEmail() {
         return currentUserEmail;
@@ -29,5 +30,13 @@ public class ScenarioContext {
 
     public void lastOrderNumber(String value) {
         this.lastOrderNumber = value;
+    }
+
+    public int baselineOrderCount() {
+        return baselineOrderCount;
+    }
+
+    public void baselineOrderCount(int value) {
+        this.baselineOrderCount = value;
     }
 }

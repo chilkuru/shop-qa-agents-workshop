@@ -9,6 +9,7 @@ import { ProductDetailPage } from '../pages/ProductDetailPage.js';
 import { WishlistPage } from '../pages/WishlistPage.js';
 import { AddressesPage } from '../pages/AddressesPage.js';
 import { AdminPage } from '../pages/AdminPage.js';
+import { CheckoutPage } from '../pages/CheckoutPage.js';
 
 /** Per-scenario state. Replaces the shared mutable context a Java suite would use. */
 export class ScenarioState {
@@ -16,6 +17,7 @@ export class ScenarioState {
   lastSearchTerm: string | null = null;
   registeredEmail: string | null = null;
   lastOrderNumber: string | null = null;
+  orderCountBefore: number | null = null;
 }
 
 type Fixtures = {
@@ -28,6 +30,7 @@ type Fixtures = {
   wishlistPage: WishlistPage;
   addressesPage: AddressesPage;
   adminPage: AdminPage;
+  checkoutPage: CheckoutPage;
   header: HeaderComponent;
   state: ScenarioState;
 };
@@ -59,6 +62,9 @@ export const test = base.extend<Fixtures>({
   },
   adminPage: async ({ page }, use) => {
     await use(new AdminPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
   header: async ({ page }, use) => {
     await use(new HeaderComponent(page));
